@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💖 A Hidden Love Memory</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       LOADING SCREEN
+  ════════════════════════════════════════ -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-heart-wrap">
+      <div class="loader-heart">
+        <div class="heart-pulse"></div>
+        <svg class="heart-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 85 C50 85 5 55 5 28 C5 12 18 2 32 2 C40 2 47 6 50 12 C53 6 60 2 68 2 C82 2 95 12 95 28 C95 55 50 85 50 85Z"/>
+        </svg>
+      </div>
+      <p class="loading-text">preparing something special<span class="dots">...</span></p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       LOCK SCREEN
+  ════════════════════════════════════════ -->
+  <div id="lockScreen" class="lock-screen hidden">
+
+    <!-- Repeating background text -->
+    <div class="bg-text-layer" aria-hidden="true">
+      <div class="bg-text-row" id="bgTextContainer"></div>
+    </div>
+
+    <!-- Particle canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Center glassmorphism card -->
+    <div class="lock-card" id="lockCard">
+      <div class="card-glow"></div>
+
+      <!-- Floating emojis around card -->
+      <span class="float-emoji e1">💖</span>
+      <span class="float-emoji e2">💕</span>
+      <span class="float-emoji e3">✨</span>
+      <span class="float-emoji e4">🥺</span>
+      <span class="float-emoji e5">🌹</span>
+      <span class="float-emoji e6">🎀</span>
+      <span class="float-emoji e7">💋</span>
+
+      <div class="card-inner">
+        <div class="card-top-deco">✦ ✦ ✦</div>
+        <h1 class="card-question">who's your Lovely big boy 👀</h1>
+
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="type the name 🥺"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="input-glow-bar"></div>
+        </div>
+
+        <button class="unlock-btn" id="unlockBtn" onclick="checkPassword()">
+          <span class="btn-text">unlock 💖</span>
+          <div class="btn-shimmer"></div>
+        </button>
+
+        <!-- Error message -->
+        <div class="error-msg hidden" id="errorMsg">
+          <p class="error-main">Nopeee baby 😭💕 try again</p>
+          <p class="error-hint">Hint hint... what's his name on your phone 😔</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Music button -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="toggle music">
+      <svg class="music-icon" id="musicIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="music-label">♫</span>
+    </button>
+
+  </div>
+
+  <!-- ════════════════════════════════════════
+       UNLOCK TRANSITION OVERLAY
+  ════════════════════════════════════════ -->
+  <div id="unlockOverlay" class="unlock-overlay hidden">
+    <div class="unlock-heart-burst" id="heartBurst"></div>
+    <div class="unlock-flash"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       MEMORY / REVEAL SCREEN
+  ════════════════════════════════════════ -->
+  <div id="memoryScreen" class="memory-screen hidden">
+
+    <!-- Ambient particles -->
+    <canvas id="memoryCanvas"></canvas>
+
+    <!-- Floating emojis memory -->
+    <div class="floating-hearts memory-hearts" id="memoryHearts"></div>
+
+    <!-- Music button (memory screen) -->
+    <button class="music-btn music-btn-memory" id="musicBtn2" onclick="toggleMusic()" title="toggle music">
+      <svg class="music-icon" id="musicIcon2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="music-label">♫</span>
+    </button>
+
+    <div class="memory-content">
+
+      <!-- Welcome text -->
+      <div class="welcome-section">
+        <p class="welcome-sub">✦ you found it ✦</p>
+        <h1 class="welcome-title" id="welcomeTitle"></h1>
+        <p class="welcome-sub2" id="welcomeSub2"></p>
+      </div>
+
+      <!-- Video section -->
+      <div class="video-section">
+        <div class="video-wrap">
+          <div class="video-glow-ring"></div>
+          <video
+            id="loveVideo"
+            class="love-video"
+            controls
+            playsinline
+            loop
+          >
+            <source src="video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-overlay-top"></div>
+          <div class="video-overlay-bottom"></div>
+
+          <!-- Floating emojis on video -->
+          <span class="vid-emoji ve1">💖</span>
+          <span class="vid-emoji ve2">💕</span>
+          <span class="vid-emoji ve3">✨</span>
+          <span class="vid-emoji ve4">🥺</span>
+          <span class="vid-emoji ve5">🌹</span>
+          <span class="vid-emoji ve6">🎀</span>
+        </div>
+      </div>
+
+      <!-- Closing message -->
+      <div class="closing-msg">
+        <p class="closing-line" id="closingLine"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
